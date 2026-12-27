@@ -1,22 +1,22 @@
-name: dbt Cloud Deploy Staging
+name: dbt Cloud Deploy Prod
 
 on:
   push:
     branches:
-      - staging
+      - main
 
 jobs:
   run_snowflake:
-    name: dbt Cloud Deploy Staging Snowflake
+    name: dbt Cloud Deploy Prod Snowflake
     runs-on: macos-latest
 
     env:
       DBT_ACCOUNT_ID: 188483
       DBT_PROJECT_ID: 283328
-      DBT_PR_JOB_ID: 565266
+      DBT_PR_JOB_ID: 409009
       DBT_API_KEY: ${{ secrets.DBT_CLOUD_API_KEY }}
       DBT_JOB_CAUSE: "GitHub Actions Request"
-      DBT_JOB_BRANCH: staging
+      DBT_JOB_BRANCH: main
 
     steps:
       - uses: "actions/checkout@v4"
@@ -28,19 +28,19 @@ jobs:
       - name: Install deps
         run: uv pip install -r requirements.txt --system
       - name: Run dbt Cloud job
-        run: python3 .github/workflows/scripts/dbt_cloud_run_job.py
+        run: python3 ci/dbt_cloud/dbt_cloud_run_job.py
 
   run_bigquery:
-    name: dbt Cloud Deploy Staging BigQuery
+    name: dbt Cloud Deploy Prod BigQuery
     runs-on: macos-latest
 
     env:
       DBT_ACCOUNT_ID: 188483
       DBT_PROJECT_ID: 275557
-      DBT_PR_JOB_ID: 560539
+      DBT_PR_JOB_ID: 553247
       DBT_API_KEY: ${{ secrets.DBT_CLOUD_API_KEY }}
       DBT_JOB_CAUSE: "GitHub Actions Request"
-      DBT_JOB_BRANCH: staging
+      DBT_JOB_BRANCH: main
 
     steps:
       - uses: "actions/checkout@v4"
@@ -52,19 +52,19 @@ jobs:
       - name: Install deps
         run: uv pip install -r requirements.txt --system
       - name: Run dbt Cloud job
-        run: python3 .github/workflows/scripts/dbt_cloud_run_job.py
+        run: python3 ci/dbt_cloud/dbt_cloud_run_job.py
 
   run_postgres:
-    name: dbt Cloud Deploy Staging Postgres
+    name: dbt Cloud Deploy Prod Postgres
     runs-on: macos-latest
 
     env:
       DBT_ACCOUNT_ID: 188483
       DBT_PROJECT_ID: 288405
-      DBT_PR_JOB_ID: 577883
+      DBT_PR_JOB_ID: 577871
       DBT_API_KEY: ${{ secrets.DBT_CLOUD_API_KEY }}
       DBT_JOB_CAUSE: "GitHub Actions Request"
-      DBT_JOB_BRANCH: staging
+      DBT_JOB_BRANCH: main
 
     steps:
       - uses: "actions/checkout@v4"
@@ -76,4 +76,4 @@ jobs:
       - name: Install deps
         run: uv pip install -r requirements.txt --system
       - name: Run dbt Cloud job
-        run: python3 .github/workflows/scripts/dbt_cloud_run_job.py
+        run: python3 ci/dbt_cloud/dbt_cloud_run_job.py

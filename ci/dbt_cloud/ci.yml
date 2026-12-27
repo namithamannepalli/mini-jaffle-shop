@@ -28,7 +28,7 @@ jobs:
       - name: Install deps
         run: uv pip install -r requirements.txt --system
       - name: Run dbt Cloud job
-        run: python3 .github/workflows/scripts/dbt_cloud_run_job.py
+        run: python3 ci/dbt_cloud/dbt_cloud_run_job.py
 
   run_bigquery:
     name: dbt Cloud PR CI BigQuery
@@ -53,7 +53,7 @@ jobs:
       - name: Install deps
         run: uv pip install -r requirements.txt --system
       - name: Run dbt Cloud job
-        run: python3 .github/workflows/scripts/dbt_cloud_run_job.py
+        run: python3 ci/dbt_cloud/dbt_cloud_run_job.py
 
   run_postgres:
     name: dbt Cloud PR CI Postgres
@@ -78,4 +78,4 @@ jobs:
       - name: Install deps
         run: uv pip install -r requirements.txt --system
       - name: Run dbt Cloud job
-        run: python3 .github/workflows/scripts/dbt_cloud_run_job.py
+        run: python3 ci/dbt_cloud/dbt_cloud_run_job.py
