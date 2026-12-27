@@ -30,3 +30,9 @@ Thumbs.db
 
 # Temporary files
 *.tmp
+
+# dbt
+target/
+dbt_packages/
+logs/
+.user.yml
